@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dhmc4d3x3gm8u"]
+
+[ext_resource type="Script" uid="uid://bmoewg48bvmj3" path="res://Scripts/CamRotation.gd" id="1_ko2s7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ko2s7"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ko2s7"]
+
+[sub_resource type="Sky" id="Sky_ko2s7"]
+sky_material = SubResource("PanoramaSkyMaterial_ko2s7")
+
+[sub_resource type="Environment" id="Environment_gxb1y"]
+sky = SubResource("Sky_ko2s7")
+
+[node name="Test" type="Node3D" unique_id=1047991100]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=769995288 node_paths=PackedStringArray("player_body")]
+script = ExtResource("1_ko2s7")
+player_body = NodePath(".")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=791309933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.101643085, 0.055596113, -3.3110993)
+mesh = SubResource("BoxMesh_ko2s7")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=661098509]
+environment = SubResource("Environment_gxb1y")
