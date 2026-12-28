@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dhmc4d3x3gm8u"]
 
-[ext_resource type="Script" uid="uid://bmoewg48bvmj3" path="res://Scripts/CamRotation.gd" id="1_ko2s7"]
+[ext_resource type="Script" uid="uid://bmoewg48bvmj3" path="res://Scripts/CameraController.gd" id="1_ko2s7"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ko2s7"]
 
