@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ba25u8wfnshfh"]
+
+[ext_resource type="Script" uid="uid://bmoewg48bvmj3" path="res://Scripts/CameraController.gd" id="1_aoxlc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qlfej"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sfp35"]
+albedo_color = Color(0.003921569, 0.25490198, 0.6901961, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qlfej"]
+material = SubResource("StandardMaterial3D_sfp35")
+
+[node name="Player" type="Node" unique_id=255799965]
+
+[node name="PlayerBody" type="CharacterBody3D" parent="." unique_id=1216472046]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBody" unique_id=466471183]
+shape = SubResource("CapsuleShape3D_qlfej")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerBody" unique_id=1357786542]
+mesh = SubResource("CapsuleMesh_qlfej")
+
+[node name="CameraController" type="Node" parent="." unique_id=1143503988 node_paths=PackedStringArray("player_body", "fps_cam", "orbit_cam")]
+script = ExtResource("1_aoxlc")
+player_body = NodePath("../PlayerBody")
+fps_cam = NodePath("FPSCamera")
+orbit_cam = NodePath("OrbitCamera")
+mouse_sensitivity = 0.003
+
+[node name="FPSCamera" type="Camera3D" parent="CameraController" unique_id=759832721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="OrbitCamera" type="Camera3D" parent="CameraController" unique_id=1414098097]
+process_mode = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1226976, 1.5759773)
+visible = false
